@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete HCI Exam Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            overflow-x: auto;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+        
+        .nav-tab:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h4 {
+            color: #495057;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .concept-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #667eea;
+        }
+        
+        .formula-box {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .example-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #28a745;
+        }
+        
+        .important-box {
+            background: #f8d7da;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .calculation {
+            background: #e7f3ff;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .practice-problem {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .solution {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        
+        .show-solution-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+        
+        .show-solution-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .quiz-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .reference-books {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Complete HCI Exam Study Guide</h1>
+            <p>Guru Gobind Singh Indraprastha University</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Human-Computer Interaction - Comprehensive Study Material</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('intro')">Introduction to HCI</button>
+            <button class="nav-tab" onclick="showTab('unit2')">Unit II: UI Design</button>
+            <button class="nav-tab" onclick="showTab('unit3')">Unit III: UX & Evaluation</button>
+            <button class="nav-tab" onclick="showTab('numerical')">Numerical Topics</button>
+            <button class="nav-tab" onclick="showTab('design-principles')">Design Principles</button>
+            <button class="nav-tab" onclick="showTab('cognitive')">Cognitive Models</button>
+            <button class="nav-tab" onclick="showTab('practice')">Practice Problems</button>
+        </div>
+        
+        <div class="content">
+            <!-- INTRODUCTION TO HCI -->
+            <div id="intro" class="tab-content active">
+                <h2>📖 Introduction to Human-Computer Interaction</h2>
+                
+                <div class="concept-box">
+                    <h3>What is HCI?</h3>
+                    <p><strong>Human-Computer Interaction (HCI)</strong> is a multidisciplinary field focused on the design, evaluation, and implementation of interactive computing systems for human use.</p>
+                    <p><strong>Disciplines involved:</strong> Computer Science, Psychology, Design, Ergonomics, Sociology, Anthropology</p>
+                </div>
+                
+                <h3>Why is HCI Important?</h3>
+                <ul>
+                    <li><strong>User Satisfaction:</strong> Better interfaces lead to happier users</li>
+                    <li><strong>Productivity:</strong> Well-designed systems increase efficiency</li>
+                    <li><strong>Safety:</strong> Critical in medical, aviation, and industrial systems</li>
+                    <li><strong>Accessibility:</strong> Ensuring technology is usable by everyone</li>
+                    <li><strong>Business Success:</strong> Good UX directly impacts revenue</li>
+                </ul>
+                
+                <h3>Benefits of Good Design</h3>
+                <div class="example-box">
+                    <h4>Real-World Benefits:</h4>
+                    <ul>
+                        <li>Reduced training costs (intuitive interfaces need less training)</li>
+                        <li>Decreased error rates (clear design prevents mistakes)</li>
+                        <li>Increased user retention (people stick with products they enjoy)</li>
+                        <li>Lower support costs (fewer confused users calling help desk)</li>
+                        <li>Competitive advantage (superior UX differentiates products)</li>
+                    </ul>
+                </div>
+                
+                <h3>History of Screen Design</h3>
+                <table>
+                    <tr>
+                        <th>Era</th>
+                        <th>Interface Type</th>
+                        <th>Characteristics</th>
+                    </tr>
+                    <tr>
+                        <td>1950s-1960s</td>
+                        <td>Batch Processing</td>
+                        <td>Punch cards, no direct interaction</td>
+                    </tr>
+                    <tr>
+                        <td>1970s</td>
+                        <td>Command Line (CLI)</td>
+                        <td>Text-based, requires memorization</td>
+                    </tr>
+                    <tr>
+                        <td>1980s</td>
+                        <td>Graphical User Interface (GUI)</td>
+                        <td>WIMP (Windows, Icons, Menus, Pointer)</td>
+                    </tr>
+                    <tr>
+                        <td>1990s-2000s</td>
+                        <td>Web Interfaces</td>
+                        <td>Hypertext, multimedia, responsive design</td>
+                    </tr>
+                    <tr>
+                        <td>2010s-Present</td>
+                        <td>Touch & Natural UI</td>
+                        <td>Gestures, voice, AR/VR, multimodal</td>
+                    </tr>
+                </table>
+                
+                <h3>Graphical User Interface (GUI)</h3>
+                <div class="concept-box">
+                    <h4>Why GUIs Became Popular:</h4>
+                    <ul>
+                        <li><strong>Visual Recognition:</strong> Easier than remembering commands</li>
+                        <li><strong>Direct Manipulation:</strong> See and manipulate objects directly</li>
+                        <li><strong>Immediate Feedback:</strong> Visual response to actions</li>
+                        <li><strong>Lower Learning Curve:</strong> More intuitive for beginners</li>
+                        <li><strong>Multitasking:</strong> Multiple windows simultaneously</li>
+                    </ul>
+                </div>
+                
+                <h3>Direct Manipulation</h3>
+                <p><strong>Concept by Ben Shneiderman:</strong> Users interact with visual representations of objects rather than typing commands.</p>
+                
+                <div class="example-box">
+                    <h4>Principles of Direct Manipulation:</h4>
+                    <ol>
+                        <li><strong>Continuous representation:</strong> Objects are always visible</li>
+                        <li><strong>Physical actions:</strong> Mouse movements, touch gestures</li>
+                        <li><strong>Rapid, incremental, reversible actions:</strong> Can undo mistakes</li>
+                        <li><strong>Immediate visibility of results:</strong> See changes instantly</li>
+                    </ol>
+                    
+                    <h4>Example:</h4>
+                    <p><strong>Deleting a file:</strong></p>
+                    <ul>
+                        <li>CLI: <code>rm filename.txt</code> (must remember command)</li>
+                        <li>GUI: Drag file to trash icon (visual, intuitive)</li>
+                    </ul>
+                </div>
+                
+                <h3>Web User Interface</h3>
+                <div class="concept-box">
+                    <h4>Characteristics of Web Interfaces:</h4>
+                    <ul>
+                        <li><strong>Platform Independence:</strong> Works on any device/OS</li>
+                        <li><strong>Hypertext Navigation:</strong> Non-linear information access</li>
+                        <li><strong>Responsive Design:</strong> Adapts to screen sizes</li>
+                        <li><strong>Rich Media:</strong> Images, videos, animations</li>
+                        <li><strong>Dynamic Content:</strong> Updates without page reload (AJAX)</li>
+                        <li><strong>Accessibility:</strong> Screen readers, keyboard navigation</li>
+                    </ul>
+                </div>
+                
+                <h3>Human Interaction with Computers</h3>
+                <div class="important-box">
+                    <h4>Key Human Characteristics to Consider:</h4>
+                    <ul>
+                        <li><strong>Perception:</strong> Visual, auditory, tactile processing</li>
+                        <li><strong>Memory:</strong> Short-term (7±2 items), long-term</li>
+                        <li><strong>Attention:</strong> Limited, selective, divided</li>
+                        <li><strong>Motor Skills:</strong> Fitts's Law (movement time)</li>
+                        <li><strong>Cognitive Load:</strong> Mental effort required</li>
+                        <li><strong>Individual Differences:</strong> Age, experience, disabilities</li>
+                    </ul>
+                </div>
+                
+                <h3>Human Interaction Speeds</h3>
+                <table>
+                    <tr>
+                        <th>Action Type</th>
+                        <th>Approximate Time</th>
+                    </tr>
+                    <tr>
+                        <td>Visual Perception</td>
+                        <td>100-200 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Auditory Perception</td>
+                        <td>150-200 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Simple Reaction Time</td>
+                        <td>200-300 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Choice Reaction Time</td>
+                        <td>300-1000 ms (depends on choices)</td>
+                    </tr>
+                    <tr>
+                        <td>Motor Response</td>
+                        <td>70-100 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Keystroke</td>
+                        <td>200-280 ms</td>
+                    </tr>
+                    <tr>
+                        <td>Mouse Click</td>
+                        <td>100-200 ms</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- UNIT II: USER INTERFACE DESIGN -->
+            <div id="unit2" class="tab-content">
+                <h2>🎨 Unit II: User Interface Design and Prototyping</h2>
+                
+                <h3>User Interface Design Principles</h3>
+                
+                <div class="concept-box">
+                    <h4>1. Consistency</h4>
+                    <p>Similar operations should work the same way throughout the interface.</p>
+                    <ul>
+                        <li><strong>Internal Consistency:</strong> Within your application</li>
+                        <li><strong>External Consistency:</strong> With platform conventions</li>
+                        <li><strong>Example:</strong> Ctrl+C always copies, across all applications</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>2. Visibility</h4>
+                    <p>Important information and controls should be clearly visible.</p>
+                    <ul>
+                        <li>Don't hide critical functions in menus</li>
+                        <li>Show system status (loading indicators, progress bars)</li>
+                        <li>Make clickable elements look clickable</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>3. Affordances</h4>
+                    <p>Objects should suggest how they can be used.</p>
+                    <ul>
+                        <li>Buttons look pressable (3D, shadowed)</li>
+                        <li>Links are underlined or colored</li>
+                        <li>Sliders show they can be dragged</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>4. Feedback</h4>
+                    <p>System must inform users about the results of their actions.</p>
+                    <ul>
+                        <li><strong>Immediate:</strong> Button press animation</li>
+                        <li><strong>Continuous:</strong> Progress indicators</li>
+                        <li><strong>Informative:</strong> Error messages explain what went wrong</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>5. Error Prevention</h4>
+                    <p>Design to prevent errors before they occur.</p>
+                    <ul>
+                        <li>Disable unavailable options (grayed out buttons)</li>
+                        <li>Use constraints (date picker vs. text field)</li>
+                        <li>Confirmation dialogs for destructive actions</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>6. Error Recovery</h4>
+                    <p>When errors occur, make it easy to recover.</p>
+                    <ul>
+                        <li>Undo/Redo functionality</li>
+                        <li>Auto-save features</li>
+                        <li>Clear error messages with solutions</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>7. User Control and Freedom</h4>
+                    <p>Users should feel in control.</p>
+                    <ul>
+                        <li>Easy navigation (back button)</li>
+                        <li>Cancel operations in progress</li>
+                        <li>Customization options</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>8. Recognition over Recall</h4>
+                    <p>Minimize memory load - show options instead of requiring memorization.</p>
+                    <ul>
+                        <li>Use menus instead of commands</li>
+                        <li>Show recent items</li>
+                        <li>Provide autocomplete suggestions</li>
+                    </ul>
+                </div>
+                
+                <h3>Visual Design and Information Architecture</h3>
+                
+                <div class="concept-box">
+                    <h4>Gestalt Principles in UI Design:</h4>
+                    
+                    <p><strong>1. Proximity:</strong> Elements close together are perceived as related</p>
+                    <ul>
+                        <li>Group related form fields together</li>
+                        <li>Space between different sections</li>
+                    </ul>
+                    
+                    <p><strong>2. Similarity:</strong> Similar elements are perceived as part of a group</p>
+                    <ul>
+                        <li>Same color for all primary buttons</li>
+                        <li>Consistent icon styles</li>
+                    </ul>
+                    
+                    <p><strong>3. Closure:</strong> Mind fills in gaps to complete shapes</p>
+                    <ul>
+                        <li>Partially visible elements suggest continuation</li>
+                        <li>Truncated text with ellipsis (...)</li>
+                    </ul>
+                    
+                    <p><strong>4. Continuity:</strong> Eye follows paths and lines</p>
+                    <ul>
+                        <li>F-pattern reading (web pages)</li>
+                        <li>Z-pattern scanning</li>
+                    </ul>
+                    
+                    <p><strong>5. Figure-Ground:</strong> Distinguishing objects from background</p>
+                    <ul>
+                        <li>Modal dialogs with dimmed background</li>
+                        <li>Card-based layouts</li>
+                    </ul>
+                </div>
+                
+                <h3>Information Architecture</h3>
+                <div class="concept-box">
+                    <p><strong>Definition:</strong> The structural design of information - how content is organized, labeled, and navigated.</p>
+                    
+                    <h4>Organization Schemes:</h4>
+                    <ul>
+                        <li><strong>Hierarchical:</strong> Tree structure (most common)</li>
+                        <li><strong>Sequential:</strong> Step-by-step process</li>
+                        <li><strong>Matrix:</strong> Multiple navigation paths</li>
+                        <li><strong>Database:</strong> Dynamic, searchable content</li>
+                    </ul>
+                    
+                    <h4>Navigation Design:</h4>
+                    <ul>
+                        <li><strong>Global Navigation:</strong> Always accessible (header/footer)</li>
+                        <li><strong>Local Navigation:</strong> Context-specific</li>
+                        <li><strong>Breadcrumbs:</strong> Show current location in hierarchy</li>
+                        <li><strong>Search:</strong> Direct access to content</li>
+                    </ul>
+                </div>
+                
+                <h3>Interaction Design Patterns</h3>
+                
+                <div class="example-box">
+                    <h4>Common Design Patterns:</h4>
+                    
+                    <p><strong>1. Lazy Registration:</strong> Let users explore before requiring signup</p>
+                    
+                    <p><strong>2. Progressive Disclosure:</strong> Show only necessary information initially</p>
+                    <ul>
+                        <li>"Advanced Options" accordion</li>
+                        <li>"Read More" links</li>
+                    </ul>
+                    
+                    <p><strong>3. Forgiving Format:</strong> Accept various input formats</p>
+                    <ul>
+                        <li>Phone: (123) 456-7890 or 123-456-7890 or 1234567890</li>
+                    </ul>
+                    
+                    <p><strong>4. Smart Defaults:</strong> Pre-fill likely values</p>
+                    <ul>
+                        <li>Country from IP address</li>
+                        <li>Current date selected</li>
+                    </ul>
+                    
+                    <p><strong>5. Infinite Scroll:</strong> Load more content as user scrolls</p>
+                    
+                    <p><strong>6. Card Layout:</strong> Contained content blocks with actions</p>
+                    
+                    <p><strong>7. Wizard:</strong> Multi-step process broken into manageable steps</p>
+                </div>
+                
+                <h3>Prototyping Methods and Tools</h3>
+                
+                <div class="concept-box">
+                    <h4>Types of Prototypes:</h4>
+                    
+                    <p><strong>1. Low-Fidelity Prototypes:</strong></p>
+                    <ul>
+                        <li><strong>Paper Prototypes:</strong> Hand-drawn sketches</li>
+                        <li><strong>Wireframes:</strong> Basic layout without visual design</li>
+                        <li><strong>When to use:</strong> Early conceptual phase</li>
+                        <li><strong>Advantages:</strong> Fast, cheap, encourages iteration</li>
+                    </ul>
+                    
+                    <p><strong>2. Medium-Fidelity Prototypes:</strong></p>
+                    <ul>
+                        <li><strong>Digital Mockups:</strong> Visual design, no functionality</li>
+                        <li><strong>Clickable Prototypes:</strong> Basic interactions</li>
+                        <li><strong>When to use:</strong> Design refinement phase</li>
+                        <li><strong>Tools:</strong> Figma, Adobe XD, Sketch</li>
+                    </ul>
+                    
+                    <p><strong>3. High-Fidelity Prototypes:</strong></p>
+                    <ul>
+                        <li><strong>Functional Prototypes:</strong> Working code</li>
+                        <li><strong>When to use:</strong> Final validation before development</li>
+                        <li><strong>Advantages:</strong> Realistic user testing</li>
+                        <li><strong>Disadvantages:</strong> Time-consuming, expensive</li>
+                    </ul>
+                </div>
+                
+                <h3>User Feedback and Iterative Design Process</h3>
+                
+                <div class="concept-box">
+                    <h4>Iterative Design Cycle:</h4>
+                    <ol>
+                        <li><strong>Design:</strong> Create initial prototype</li>
+                        <li><strong>Prototype:</strong> Build testable version</li>
+                        <li><strong>Evaluate:</strong> Test with users</li>
+                        <li><strong>Analyze:</strong> Identify problems</li>
+                        <li><strong>Refine:</strong> Make improvements</li>
+                        <li><strong>Repeat:</strong> Continue until goals met</li>
+                    </ol>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Gathering User Feedback:</h4>
+                    <ul>
+                        <li><strong>Think-Aloud Protocol:</strong> Users verbalize thoughts while using system</li>
+                        <li><strong>A/B Testing:</strong> Compare two design variants</li>
+                        <li><strong>Surveys:</strong> Collect quantitative data</li>
+                        <li><strong>Analytics:</strong> Track user behavior</li>
+                        <li><strong>User Interviews:</strong> In-depth qualitative insights</li>
+                    </ul>
+                </div>
+                
+                <h3>Screen Design Guidelines</h3>
+                
+                <table>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Best Practice</th>
+                    </tr>
+                    <tr>
+                        <td>Layout</td>
+                        <td>Follow natural reading patterns (F or Z)</td>
+                    </tr>
+                    <tr>
+                        <td>Grouping</td>
+                        <td>Use whitespace to separate sections</td>
+                    </tr>
+                    <tr>
+                        <td>Alignment</td>
+                        <td>Align related elements vertically/horizontally</td>
+                    </tr>
+                    <tr>
+                        <td>Color</td>
+                        <td>Maximum 3-4 primary colors, ensure contrast (WCAG)</td>
+                    </tr>
+                    <tr>
+                        <td>Typography</td>
+                        <td>Max 2-3 fonts, 16px minimum for body text</td>
+                    </tr>
+                    <tr>
+                        <td>Icons</td>
+                        <td>Use familiar metaphors, include text labels</td>
+                    </tr>
+                    <tr>
+                        <td>Buttons</td>
+                        <td>Primary action prominent, 44x44px minimum touch target</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- UNIT III: USER EXPERIENCE AND EVALUATION -->
+            <div id="unit3" class="tab-content">
+                <h2>✨ Unit III: User Experience and Evaluation</h2>
+                
+                <h3>User Experience (UX) Design Principles</h3>
+                
+                <div class="concept-box">
+                    <p><strong>User Experience</strong> encompasses all aspects of user interaction with a product, service, or company.</p>
+                    
+                    <h4>Components of UX:</h4>
+                    <ul>
+                        <li><strong>Useful:</strong> Fulfills a need</li>
+                        <li><strong>Usable:</strong> Easy to use</li>
+                        <li><strong>Desirable:</strong> Aesthetically pleasing</li>
+                        <li><strong>Findable:</strong> Easy to navigate</li>
+                        <li><strong>Accessible:</strong> Usable by people with disabilities</li>
+                        <li><strong>Credible:</strong> Trustworthy</li>
+                        <li><strong>Valuable:</strong> Delivers value to users and business</li>
+                    </ul>
+                </div>
+                
+                <h3>User Research Methods</h3>
+                
+                <div class="concept-box">
+                    <h4>1. Interviews</h4>
+                    <p><strong>Purpose:</strong> Deep understanding of user needs, motivations, behaviors</p>
+                    
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li><strong>Structured:</strong> Fixed questions, quantifiable data</li>
+                        <li><strong>Semi-structured:</strong> Flexible, follow-up questions allowed</li>
+                        <li><strong>Unstructured:</strong> Open conversation, exploratory</li>
+                    </ul>
+                    
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Ask open-ended questions ("How do you...?" not "Do you...?")</li>
+                        <li>Listen more than talk (80/20 rule)</li>
+                        <li>Avoid leading questions</li>
+                        <li>Record (with permission) for later analysis</li>
+                        <li>5-8 interviews often sufficient for patterns</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>2. Surveys</h4>
+                    <p><strong>Purpose:</strong> Collect quantitative data from large samples</p>
+                    
+                    <p><strong>Question Types:</strong></p>
+                    <ul>
+                        <li><strong>Closed-ended:</strong> Multiple choice, rating scales</li>
+                        <li><strong>Open-ended:</strong> Text responses for qualitative insights</li>
+                        <li><strong>Likert Scale:</strong> Strongly Disagree to Strongly Agree (1-5 or 1-7)</li>
+                    </ul>
+                    
+                    <p><strong>Best Practices:</strong></p>
+                    <ul>
+                        <li>Keep surveys short (5-10 minutes max)</li>
+                        <li>One question at a time (avoid double-barreled)</li>
+                        <li>Use neutral wording</li>
+                        <li>Include progress indicator</li>
+                        <li>Pilot test before full deployment</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>3. Observations</h4>
+                    <p><strong>Purpose:</strong> See how users actually behave (vs. what they say)</p>
+                    
+                    <p><strong>Types:</strong></p>
+                    <ul>
+                        <li><strong>Naturalistic:</strong> In real environment (ethnography)</li>
+                        <li><strong>Controlled:</strong> In lab setting</li>
+                        <li><strong>Participant:</strong> Researcher engages with users</li>
+                        <li><strong>Non-participant:</strong> Silent observation</li>
+                    </ul>
+                    
+                    <p><strong>What to Observe:</strong></p>
+                    <ul>
+                        <li>Task completion time</li>
+                        <li>Error frequency and type</li>
+                        <li>Workarounds and coping strategies</li>
+                        <li>Facial expressions and body language</li>
+                        <li>Interruptions and context switches</li>
+                    </ul>
+                </div>
+                
+                <h3>Quantitative Data Analysis</h3>
+                
+                <div class="example-box">
+                    <h4>Common Metrics:</h4>
+                    
+                    <p><strong>1. Task Success Rate:</strong></p>
+                    <div class="calculation">
+                        Success Rate = (Successful Tasks / Total Tasks) × 100%
+                    </div>
+                    
+                    <p><strong>2. Time on Task:</strong></p>
+                    <ul>
+                        <li>Average time to complete</li>
+                        <li>Compare against benchmarks</li>
+                        <li>Identify outliers (stuck users)</li>
+                    </ul>
+                    
+                    <p><strong>3. Error Rate:</strong></p>
+                    <div class="calculation">
+                        Error Rate = (Number of Errors / Total Attempts) × 100%
+                    </div>
+                    
+                    <p><strong>4. Learnability:</strong></p>
+                    <ul>
+                        <li>Compare first-time vs. repeat performance</li>
+                        <li>Measure time to proficiency</li>
+                    </ul>
+                </div>
+                
+                <h3>Qualitative Data Analysis</h3>
+                
+                <div class="concept-box">
+                    <h4>Methods:</h4>
+                    
+                    <p><strong>1. Thematic Analysis:</strong></p>
+                    <ol>
+                        <li>Familiarize with data (read transcripts)</li>
+                        <li>Generate initial codes</li>
+                        <li>Search for themes</li>
+                        <li>Review themes</li>
+                        <li>Define and name themes</li>
+                        <li>Write up findings</li>
+                    </ol>
+                    
+                    <p><strong>2. Affinity Diagramming:</strong></p>
+                    <ul>
+                        <li>Write observations on sticky notes</li>
+                        <li>Group similar items</li>
+                        <li>Identify patterns and insights</li>
+                    </ul>
+                    
+                    <p><strong>3. Personas:</strong></p>
+                    <ul>
+                        <li>Fictional characters representing user types</li>
+                        <li>Based on research data</li>
+                        <li>Include goals, behaviors, pain points</li>
+                    </ul>
+                </div>
+                
+                <h3>Usability Metrics and Evaluation Techniques</h3>
+                
+                <div class="concept-box">
+                    <h4>ISO 9241-11 Usability Definition:</h4>
+                    <p>Extent to which a product can be used by specified users to achieve specified goals with:</p>
+                    <ul>
+                        <li><strong>Effectiveness:</strong> Accuracy and completeness</li>
+                        <li><strong>Efficiency:</strong> Resources expended</li>
+                        <li><strong>Satisfaction:</strong> Comfort and positive attitude</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Evaluation Methods:</h4>
+                    
+                    <p><strong>1. Heuristic Evaluation:</strong></p>
+                    <ul>
+                        <li>Experts evaluate against established heuristics</li>
+                        <li>Nielsen's 10 Heuristics commonly used</li>
+                        <li>3-5 evaluators recommended</li>
+                        <li>Severity ratings: 0 (no problem) to 4 (catastrophic)</li>
+                    </ul>
+                    
+                    <p><strong>2. Cognitive Walkthrough:</strong></p>
+                    <ul>
+                        <li>Step through tasks from user perspective</li>
+                        <li>Ask at each step: Will users know what to do?</li>
+                        <li>Identify learning barriers</li>
+                    </ul>
+                    
+                    <p><strong>3. Usability Testing:</strong></p>
+                    <ul>
+                        <li>Recruit representative users (5-8 sufficient)</li>
+                        <li>Define realistic tasks</li>
+                        <li>Observe and record</li>
+                        <li>Measure: completion, time, errors, satisfaction</li>
+                    </ul>
+                    
+                    <p><strong>4. A/B Testing:</strong></p>
+                    <ul>
+                        <li>Random assignment to variants</li>
+                        <li>Statistical comparison of metrics</li>
+                        <li>Used in live systems</li>
+                    </ul>
+                </div>
+                
+                <h3>Accessibility and Inclusive Design</h3>
+                
+                <div class="important-box">
+                    <h4>Why Accessibility Matters:</h4>
+                    <ul>
+                        <li>15% of world population has some form of disability</li>
+                        <li>Legal requirement in many countries (ADA, Section 508)</li>
+                        <li>Benefits everyone (curb cuts, captions)</li>
+                        <li>Improves SEO and usability</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>WCAG (Web Content Accessibility Guidelines) Principles:</h4>
+                    
+                    <p><strong>1. Perceivable:</strong> Information must be presentable to users</p>
+                    <ul>
+                        <li>Text alternatives for images (alt text)</li>
+                        <li>Captions for audio/video</li>
+                        <li>Color is not only means of conveying info</li>
+                        <li>Sufficient contrast (4.5:1 for normal text)</li>
+                    </ul>
+                    
+                    <p><strong>2. Operable:</strong> Interface components must be usable</p>
+                    <ul>
+                        <li>Keyboard accessible (all functions)</li>
+                        <li>Sufficient time to read/use content</li>
+                        <li>No seizure-inducing flashing (max 3 flashes/sec)</li>
+                        <li>Clear navigation and orientation</li>
+                    </ul>
+                    
+                    <p><strong>3. Understandable:</strong> Information and operation must be clear</p>
+                    <ul>
+                        <li>Readable text (language identified)</li>
+                        <li>Predictable navigation</li>
+                        <li>Input assistance (error identification, labels)</li>
+                    </ul>
+                    
+                    <p><strong>4. Robust:</strong> Compatible with assistive technologies</p>
+                    <ul>
+                        <li>Valid HTML</li>
+                        <li>ARIA attributes where needed</li>
+                        <li>Works with screen readers</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Inclusive Design Considerations:</h4>
+                    
+                    <p><strong>Visual Disabilities:</strong></p>
+                    <ul>
+                        <li>Screen reader support</li>
+                        <li>High contrast mode</li>
+                        <li>Resizable text</li>
+                        <li>No color-only information</li>
+                    </ul>
+                    
+                    <p><strong>Hearing Disabilities:</strong></p>
+                    <ul>
+                        <li>Captions and transcripts</li>
+                        <li>Visual alerts (not just audio)</li>
+                    </ul>
+                    
+                    <p><strong>Motor Disabilities:</strong></p>
+                    <ul>
+                        <li>Large click targets (44x44px minimum)</li>
+                        <li>Keyboard navigation</li>
+                        <li>Voice control support</li>
+                        <li>No time-critical actions</li>
+                    </ul>
+                    
+                    <p><strong>Cognitive Disabilities:</strong></p>
+                    <ul>
+                        <li>Simple language</li>
+                        <li>Clear instructions</li>
+                        <li>Consistent layout</li>
+                        <li>Error prevention and recovery</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- NUMERICAL TOPICS -->
+            <div id="numerical" class="tab-content">
+                <h2>📊 Numerical Topics with Examples</h2>
+                
+                <h3>1. System Usability Scale (SUS Score)</h3>
+                
+                <div class="concept-box">
+                    <p><strong>What is SUS?</strong></p>
+                    <p>The System Usability Scale is a standardized 10-item questionnaire that provides a quick and reliable measure of usability.</p>
+                    
+                    <p><strong>The 10 Questions (5-point Likert scale):</strong></p>
+                    <ol>
+                        <li>I think I would like to use this system frequently</li>
+                        <li>I found the system unnecessarily complex</li>
+                        <li>I thought the system was easy to use</li>
+                        <li>I think I would need support to use this system</li>
+                        <li>I found the various functions well integrated</li>
+                        <li>I thought there was too much inconsistency</li>
+                        <li>I imagine most people would learn to use this system quickly</li>
+                        <li>I found the system very cumbersome to use</li>
+                        <li>I felt very confident using the system</li>
+                        <li>I needed to learn a lot before I could get going</li>
+                    </ol>
+                </div>
+                
+                <div class="formula-box">
+                    <h4>SUS Calculation Formula:</h4>
+                    <p><strong>Step 1:</strong> For odd-numbered questions (1, 3, 5, 7, 9):</p>
+                    <code>Score Contribution = (Response - 1)</code>
+                    
+                    <p><strong>Step 2:</strong> For even-numbered questions (2, 4, 6, 8, 10):</p>
+                    <code>Score Contribution = (5 - Response)</code>
+                    
+                    <p><strong>Step 3:</strong> Sum all contributions and multiply by 2.5:</p>
+                    <code>SUS Score = Sum of all contributions × 2.5</code>
+                    
+                    <p><strong>Range:</strong> 0-100 (not a percentage!)</p>
+                    
+                    <h4>Interpretation:</h4>
+                    <ul>
+                        <li>>80.3 = Excellent (Grade A)</li>
+                        <li>68-80.3 = Good (Grade B)</li>
+                        <li>68 = Average/OK (Grade C)</li>
+                        <li>51-68 = Poor (Grade D)</li>
+                        <li><51 = Awful (Grade F)</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>A user rated a mobile app as follows:</p>
+                    <table>
+                        <tr><th>Question</th><th>Response (1-5)</th></tr>
+                        <tr><td>Q1 (Odd)</td><td>4</td></tr>
+                        <tr><td>Q2 (Even)</td><td>2</td></tr>
+                        <tr><td>Q3 (Odd)</td><td>5</td></tr>
+                        <tr><td>Q4 (Even)</td><td>1</td></tr>
+                        <tr><td>Q5 (Odd)</td><td>4</td></tr>
+                        <tr><td>Q6 (Even)</td><td>2</td></tr>
+                        <tr><td>Q7 (Odd)</td><td>4</td></tr>
+                        <tr><td>Q8 (Even)</td><td>1</td></tr>
+                        <tr><td>Q9 (Odd)</td><td>5</td></tr>
+                        <tr><td>Q10 (Even)</td><td>2</td></tr>
+                    </table>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        <p><strong>Odd Questions (subtract 1):</strong></p>
+                        Q1: 4 - 1 = 3<br>
+                        Q3: 5 - 1 = 4<br>
+                        Q5: 4 - 1 = 3<br>
+                        Q7: 4 - 1 = 3<br>
+                        Q9: 5 - 1 = 4<br>
+                        Odd Sum = 17
+                        
+                        <p><strong>Even Questions (5 minus response):</strong></p>
+                        Q2: 5 - 2 = 3<br>
+                        Q4: 5 - 1 = 4<br>
+                        Q6: 5 - 2 = 3<br>
+                        Q8: 5 - 1 = 4<br>
+                        Q10: 5 - 2 = 3<br>
+                        Even Sum = 17
+                        
+                        <p><strong>Total and Final Score:</strong></p>
+                        Total = 17 + 17 = 34<br>
+                        SUS Score = 34 × 2.5 = <span class="highlight">85</span>
+                        
+                        <p><strong>Interpretation:</strong> Score of 85 = Excellent usability (Grade A)</p>
+                    </div>
+                </div>
+                
+                <h3>2. Hick's Law (Choice Reaction Time)</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Hick's Law:</strong> The time it takes to make a decision increases with the number and complexity of choices.</p>
+                    <p>Named after British psychologist William Edmund Hick.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <h4>Formula:</h4>
+                    <code>RT = a + b × log₂(n + 1)</code>
+                    
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>RT</strong> = Reaction Time (in seconds or milliseconds)</li>
+                        <li><strong>a</strong> = Time for perception and motor response (constant, ~50-200ms)</li>
+                        <li><strong>b</strong> = Cognitive processing time per bit (constant, ~150ms)</li>
+                        <li><strong>n</strong> = Number of choices</li>
+                    </ul>
+                    
+                    <p><strong>Simplified version often used:</strong></p>
+                    <code>RT = a + b × log₂(n)</code>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem 1:</h4>
+                    <p>Calculate the choice reaction time for a menu with 8 options.</p>
+                    <p>Given: a = 100ms, b = 150ms</p>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        RT = a + b × log₂(n + 1)<br>
+                        RT = 100 + 150 × log₂(8 + 1)<br>
+                        RT = 100 + 150 × log₂(9)<br>
+                        RT = 100 + 150 × 3.17<br>
+                        RT = 100 + 475.5<br>
+                        RT = <span class="highlight">575.5 milliseconds</span>
+                    </div>
+                    
+                    <h4>Example Problem 2: Comparison</h4>
+                    <p>Compare reaction time for 4 options vs. 16 options.</p>
+                    
+                    <div class="calculation">
+                        <p><strong>For 4 options:</strong></p>
+                        RT = 100 + 150 × log₂(5) = 100 + 150 × 2.32 = 448ms
+                        
+                        <p><strong>For 16 options:</strong></p>
+                        RT = 100 + 150 × log₂(17) = 100 + 150 × 4.09 = 713.5ms
+                        
+                        <p><strong>Difference:</strong> 713.5 - 448 = <span class="highlight">265.5ms slower</span></p>
+                        <p>Quadrupling options adds only ~266ms due to logarithmic relationship!</p>
+                    </div>
+                </div>
+                
+                <div class="important-box">
+                    <h4>Design Implications:</h4>
+                    <ul>
+                        <li><strong>Reduce choices:</strong> Break complex tasks into steps (wizards)</li>
+                        <li><strong>Categorize:</strong> Group options into logical categories</li>
+                        <li><strong>Highlight common choices:</strong> Make frequent actions more prominent</li>
+                        <li><strong>Progressive disclosure:</strong> Show advanced options only when needed</li>
+                        <li><strong>Search over browse:</strong> For many items, search is faster</li>
+                    </ul>
+                </div>
+                
+                <h3>3. Keystroke-Level Model (KLM)</h3>
+                
+                <div class="concept-box">
+                    <p><strong>KLM:</strong> A quantitative model for predicting task execution time for expert users performing routine tasks.</p>
+                    <p>Part of GOMS family (Goals, Operators, Methods, Selection rules)</p>
+                </div>
+                
+                <div class="formula-box">
+                    <h4>Operators and Standard Times:</h4>
+                    <table>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Description</th>
+                            <th>Time</th>
+                        </tr>
+                        <tr>
+                            <td>K</td>
+                            <td>Keystroke/button press</td>
+                            <td>0.20 sec</td>
+                        </tr>
+                        <tr>
+                            <td>P</td>
+                            <td>Point with mouse</td>
+                            <td>1.10 sec</td>
+                        </tr>
+                        <tr>
+                            <td>B</td>
+                            <td>Button press (mouse)</td>
+                            <td>0.10 sec</td>
+                        </tr>
+                        <tr>
+                            <td>H</td>
+                            <td>Home hands (keyboard↔mouse)</td>
+                            <td>0.40 sec</td>
+                        </tr>
+                        <tr>
+                            <td>M</td>
+                            <td>Mental preparation</td>
+                            <td>1.35 sec</td>
+                        </tr>
+                        <tr>
+                            <td>D(nD, lD)</td>
+                            <td>Drawing n lines of length l</td>
+                            <td>0.9n + 0.16l sec</td>
+                        </tr>
+                    </table>
+                    
+                    <h4>Total Time Formula:</h4>
+                    <code>T_execute = T_K + T_P + T_B + T_H + T_M + T_D</code>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>Calculate time to delete a file in a GUI:</p>
+                    <ol>
+                        <li>Think about task</li>
+                        <li>Move mouse to file</li>
+                        <li>Click on file</li>
+                        <li>Think about deleting</li>
+                        <li>Move hands to keyboard</li>
+                        <li>Press Delete key</li>
+                        <li>Move mouse to confirmation button</li>
+                        <li>Click confirm</li>
+                    </ol>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        M - Think about task: 1.35 sec<br>
+                        P - Point to file: 1.10 sec<br>
+                        B - Click file: 0.10 sec<br>
+                        M - Think about deleting: 1.35 sec<br>
+                        H - Hands to keyboard: 0.40 sec<br>
+                        K - Press Delete: 0.20 sec<br>
+                        H - Hands to mouse: 0.40 sec<br>
+                        P - Point to confirm: 1.10 sec<br>
+                        B - Click confirm: 0.10 sec<br>
+                        
+                        <strong>Total Time = 1.35 + 1.10 + 0.10 + 1.35 + 0.40 + 0.20 + 0.40 + 1.10 + 0.10</strong><br>
+                        <strong>= <span class="highlight">6.10 seconds</span></strong>
+                    </div>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem 2: Typing Text</h4>
+                    <p>Calculate time to type "Hello" and submit:</p>
+                    <ul>
+                        <li>Think about typing</li>
+                        <li>Type "Hello" (5 keystrokes)</li>
+                        <li>Think about submitting</li>
+                        <li>Move to submit button</li>
+                        <li>Click submit</li>
+                    </ul>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        M - Mental prep: 1.35 sec<br>
+                        K - Type 'H': 0.20 sec<br>
+                        K - Type 'e': 0.20 sec<br>
+                        K - Type 'l': 0.20 sec<br>
+                        K - Type 'l': 0.20 sec<br>
+                        K - Type 'o': 0.20 sec<br>
+                        M - Think about submit: 1.35 sec<br>
+                        H - Hands to mouse: 0.40 sec<br>
+                        P - Point to button: 1.10 sec<br>
+                        B - Click: 0.10 sec<br>
+                        
+                        <strong>Total = 1.35 + (5×0.20) + 1.35 + 0.40 + 1.10 + 0.10</strong><br>
+                        <strong>= <span class="highlight">5.30 seconds</span></strong>
+                    </div>
+                </div>
+                
+                <h3>4. Efficiency Ratio</h3>
+                
+                <div class="formula-box">
+                    <h4>Definition:</h4>
+                    <p>Efficiency measures how effectively users achieve their goals relative to the resources used.</p>
+                    
+                    <h4>Formula:</h4>
+                    <code>Efficiency = (Task Success Rate / Average Time to Complete) × 100</code>
+                    
+                    <p>Alternative formulas:</p>
+                    <code>Efficiency = Number of Tasks Completed / Total Time Spent</code>
+                    <code>Efficiency = (Goals Achieved / Resources Used) × 100</code>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>In usability testing:</p>
+                    <ul>
+                        <li>10 users attempted a checkout task</li>
+                        <li>8 users completed successfully</li>
+                        <li>Average completion time: 45 seconds</li>
+                    </ul>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        Success Rate = 8/10 = 80%<br>
+                        Average Time = 45 seconds<br>
+                        
+                        Efficiency = (80 / 45) × 100<br>
+                        Efficiency = 1.78 × 100<br>
+                        Efficiency = <span class="highlight">178%</span> (or 1.78 tasks per minute)
+                    </div>
+                    
+                    <p><strong>Comparison:</strong> Higher efficiency is better. Compare against:</p>
+                    <ul>
+                        <li>Previous version of the system</li>
+                        <li>Competitor products</li>
+                        <li>Benchmark standards</li>
+                    </ul>
+                </div>
+                
+                <h3>5. Error Rate</h3>
+                
+                <div class="formula-box">
+                    <h4>Basic Error Rate:</h4>
+                    <code>Error Rate = (Number of Errors / Total Opportunities for Error) × 100%</code>
+                    
+                    <h4>Error Rate per User:</h4>
+                    <code>Error Rate = Total Errors / Number of Users</code>
+                    
+                    <h4>Error Density:</h4>
+                    <code>Error Density = Errors per Task / Total Tasks</code>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>Form filling study:</p>
+                    <ul>
+                        <li>20 users filled a 10-field form</li>
+                        <li>Total errors recorded: 45</li>
+                        <li>Total fields filled: 200 (20 users × 10 fields)</li>
+                    </ul>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        <p><strong>Overall Error Rate:</strong></p>
+                        Error Rate = (45 / 200) × 100%<br>
+                        Error Rate = <span class="highlight">22.5%</span>
+                        
+                        <p><strong>Errors per User:</strong></p>
+                        Errors per User = 45 / 20<br>
+                        Errors per User = <span class="highlight">2.25 errors per user</span>
+                    </div>
+                    
+                    <p><strong>Interpretation:</strong></p>
+                    <ul>
+                        <li>22.5% error rate is quite high</li>
+                        <li>Suggests form needs redesign</li>
+                        <li>Analyze which fields had most errors</li>
+                    </ul>
+                </div>
+                
+                <h3>6. Usability Gap Analysis</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Usability Gap:</strong> The difference between desired/expected performance and actual performance.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <h4>Formula:</h4>
+                    <code>Usability Gap = Target Metric - Actual Metric</code>
+                    
+                    <h4>Percentage Gap:</h4>
+                    <code>Gap % = ((Target - Actual) / Target) × 100%</code>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>E-commerce website goals vs. actuals:</p>
+                    <table>
+                        <tr>
+                            <th>Metric</th>
+                            <th>Target</th>
+                            <th>Actual</th>
+                        </tr>
+                        <tr>
+                            <td>Task Success Rate</td>
+                            <td>95%</td>
+                            <td>78%</td>
+                        </tr>
+                        <tr>
+                            <td>Average Task Time</td>
+                            <td>60 sec</td>
+                            <td>85 sec</td>
+                        </tr>
+                        <tr>
+                            <td>SUS Score</td>
+                            <td>80</td>
+                            <td>68</td>
+                        </tr>
+                    </table>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        <p><strong>Success Rate Gap:</strong></p>
+                        Gap = 95% - 78% = <span class="highlight">17 percentage points</span><br>
+                        Gap % = ((95-78)/95) × 100% = <span class="highlight">17.9% below target</span>
+                        
+                        <p><strong>Task Time Gap:</strong></p>
+                        Gap = 85 - 60 = <span class="highlight">25 seconds slower</span><br>
+                        Gap % = ((85-60)/60) × 100% = <span class="highlight">41.7% slower than target</span>
+                        
+                        <p><strong>SUS Score Gap:</strong></p>
+                        Gap = 80 - 68 = <span class="highlight">12 points below target</span><br>
+                        Gap % = ((80-68)/80) × 100% = <span class="highlight">15% below target</span>
+                    </div>
+                    
+                    <p><strong>Priority:</strong> Task time has largest gap (41.7%) - address first!</p>
+                </div>
+            </div>
+            
+            <!-- DESIGN PRINCIPLES -->
+            <div id="design-principles" class="tab-content">
+                <h2>🎯 Design Principles and Guidelines</h2>
+                
+                <h3>Nielsen's 10 Usability Heuristics</h3>
+                
+                <div class="concept-box">
+                    <h4>1. Visibility of System Status</h4>
+                    <p>Keep users informed about what's happening through appropriate feedback.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Loading spinners</li>
+                        <li>Progress bars</li>
+                        <li>Highlighting active menu item</li>
+                        <li>"Sending..." indicator for emails</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>2. Match Between System and Real World</h4>
+                    <p>Use familiar language and concepts rather than system-oriented terms.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Shopping "cart" instead of "order container"</li>
+                        <li>Trash/Recycle bin for deleted files</li>
+                        <li>Calendar metaphor for date selection</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>3. User Control and Freedom</h4>
+                    <p>Support undo and redo. Users need an emergency exit.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Ctrl+Z to undo</li>
+                        <li>"Cancel" button on dialogs</li>
+                        <li>Breadcrumb navigation</li>
+                        <li>Gmail's "Undo Send"</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>4. Consistency and Standards</h4>
+                    <p>Follow platform conventions and internal consistency.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>OK/Cancel button order (platform-specific)</li>
+                        <li>Consistent icon meanings</li>
+                        <li>Same terminology throughout app</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>5. Error Prevention</h4>
+                    <p>Design to prevent problems before they occur.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Disable "Submit" until form is valid</li>
+                        <li>Confirmation for destructive actions</li>
+                        <li>Date picker instead of free text</li>
+                        <li>Spell checker</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>6. Recognition Rather Than Recall</h4>
+                    <p>Make objects, actions, and options visible.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Menus instead of command line</li>
+                        <li>Autocomplete suggestions</li>
+                        <li>Recently opened files list</li>
+                        <li>Icons with labels</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>7. Flexibility and Efficiency of Use</h4>
+                    <p>Accelerators for expert users; flexible processes.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Keyboard shortcuts</li>
+                        <li>Customizable toolbar</li>
+                        <li>Macro recording</li>
+                        <li>Templates and presets</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>8. Aesthetic and Minimalist Design</h4>
+                    <p>Avoid irrelevant or rarely needed information.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Google's simple search homepage</li>
+                        <li>Progressive disclosure (advanced options hidden)</li>
+                        <li>Clean, uncluttered layouts</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>9. Help Users Recognize, Diagnose, and Recover from Errors</h4>
+                    <p>Error messages in plain language, indicate problem, suggest solution.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>❌ Bad: "Error 404"</li>
+                        <li>✅ Good: "Page not found. Check the URL or return to homepage."</li>
+                        <li>Inline validation showing what's wrong</li>
+                    </ul>
+                </div>
+                
+                <div class="concept-box">
+                    <h4>10. Help and Documentation</h4>
+                    <p>Provide easy-to-search, task-focused help.</p>
+                    <p><strong>Examples:</strong></p>
+                    <ul>
+                        <li>Contextual help (? icon)</li>
+                        <li>Tooltips</li>
+                        <li>Searchable FAQ</li>
+                        <li>Interactive tutorials</li>
+                    </ul>
+                </div>
+                
+                <h3>Shneiderman's Eight Golden Rules</h3>
+                
+                <div class="concept-box">
+                    <ol>
+                        <li><strong>Strive for consistency:</strong> Consistent sequences, terminology, actions</li>
+                        <li><strong>Enable frequent users to use shortcuts:</strong> Abbreviations, macros, hidden commands</li>
+                        <li><strong>Offer informative feedback:</strong> Every action should have system feedback</li>
+                        <li><strong>Design dialogs to yield closure:</strong> Clear beginning, middle, end</li>
+                        <li><strong>Prevent errors:</strong> Design so serious errors are impossible</li>
+                        <li><strong>Permit easy reversal of actions:</strong> Reduces anxiety, encourages exploration</li>
+                        <li><strong>Support internal locus of control:</strong> Users should initiate actions</li>
+                        <li><strong>Reduce short-term memory load:</strong> Recognition over recall</li>
+                    </ol>
+                </div>
+                
+                <h3>Norman's Design Principles</h3>
+                
+                <div class="concept-box">
+                    <h4>From "The Design of Everyday Things":</h4>
+                    
+                    <p><strong>1. Affordances:</strong> Properties that show possible actions</p>
+                    <ul>
+                        <li>Door handle suggests pulling</li>
+                        <li>Button suggests pressing</li>
+                    </ul>
+                    
+                    <p><strong>2. Signifiers:</strong> Perceptible cues about how to use something</p>
+                    <ul>
+                        <li>"Push" sign on door</li>
+                        <li>Underlined text signifies link</li>
+                    </ul>
+                    
+                    <p><strong>3. Constraints:</strong> Limit possible actions</p>
+                    <ul>
+                        <li>Physical: USB only fits one way</li>
+                        <li>Logical: Grayed-out menu items</li>
+                        <li>Cultural: Red = stop, Green = go</li>
+                    </ul>
+                    
+                    <p><strong>4. Mapping:</strong> Relationship between controls and effects</p>
+                    <ul>
+                        <li>Good: Stove burners arranged like controls</li>
+                        <li>Poor: Random arrangement</li>
+                    </ul>
+                    
+                    <p><strong>5. Feedback:</strong> Information about action results</p>
+                    <ul>
+                        <li>Click sound on button press</li>
+                        <li>Vibration on phone</li>
+                    </ul>
+                    
+                    <p><strong>6. Conceptual Model:</strong> User's mental model of how system works</p>
+                    <ul>
+                        <li>Files and folders metaphor</li>
+                        <li>Desktop metaphor</li>
+                    </ul>
+                </div>
+                
+                <h3>Fitts's Law</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Fitts's Law:</strong> Time to acquire a target is a function of distance to and size of the target.</p>
+                </div>
+                
+                <div class="formula-box">
+                    <h4>Formula:</h4>
+                    <code>MT = a + b × log₂(2D/W)</code>
+                    
+                    <p>Where:</p>
+                    <ul>
+                        <li><strong>MT</strong> = Movement Time</li>
+                        <li><strong>a, b</strong> = Empirically determined constants</li>
+                        <li><strong>D</strong> = Distance to target center</li>
+                        <li><strong>W</strong> = Width of target (along axis of motion)</li>
+                    </ul>
+                    
+                    <h4>Index of Difficulty (ID):</h4>
+                    <code>ID = log₂(2D/W)</code>
+                    <p>Measured in bits. Higher ID = more difficult target acquisition.</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Example Problem:</h4>
+                    <p>Calculate movement time for two button designs:</p>
+                    <ul>
+                        <li>Button A: Distance = 200px, Width = 40px</li>
+                        <li>Button B: Distance = 200px, Width = 80px</li>
+                        <li>Constants: a = 50ms, b = 150ms</li>
+                    </ul>
+                    
+                    <h4>Solution:</h4>
+                    <div class="calculation">
+                        <p><strong>Button A:</strong></p>
+                        ID = log₂(2×200/40) = log₂(10) = 3.32 bits<br>
+                        MT = 50 + 150 × 3.32 = 50 + 498 = <span class="highlight">548ms</span>
+                        
+                        <p><strong>Button B:</strong></p>
+                        ID = log₂(2×200/80) = log₂(5) = 2.32 bits<br>
+                        MT = 50 + 150 × 2.32 = 50 + 348 = <span class="highlight">398ms</span>
+                        
+                        <p><strong>Difference:</strong> Button B is <span class="highlight">150ms (27%) faster</span></p>
+                        <p>Doubling button width significantly reduces selection time!</p>
+                    </div>
+                </div>
+                
+                <div class="important-box">
+                    <h4>Design Implications of Fitts's Law:</h4>
+                    <ul>
+                        <li><strong>Make targets bigger:</strong> Easier to click (44×44px minimum for touch)</li>
+                        <li><strong>Reduce distance:</strong> Frequently used items should be close</li>
+                        <li><strong>Edge/corner targets:</strong> Infinite width - easiest to acquire</li>
+                        <li><strong>Pop-up menus:</strong> Appear at cursor (zero distance)</li>
+                        <li><strong>Pie menus:</strong> Equal distance to all options</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- COGNITIVE MODELS -->
+            <div id="cognitive" class="tab-content">
+                <h2>🧠 Cognitive Models and Human Memory</h2>
+                
+                <h3>Human Memory Systems</h3>
+                
+                <div class="concept-box">
+                    <h4>Three-Store Model of Memory:</h4>
+                    
+                    <p><strong>1. Sensory Memory:</strong></p>
+                    <ul>
+                        <li><strong>Duration:</strong> 200-500 milliseconds</li>
+                        <li><strong>Capacity:</strong> Large but fleeting</li>
+                        <li><strong>Types:</strong> Iconic (visual), Echoic (auditory), Haptic (touch)</li>
+                        <li><strong>Design implication:</strong> Important info must persist beyond 500ms</li>
+                    </ul>
+                    
+                    <p><strong>2. Short-Term Memory (Working Memory):</strong></p>
+                    <ul>
+                        <li><strong>Duration:</strong> 15-30 seconds without rehearsal</li>
+                        <li><strong>Capacity:</strong> 7±2 items (Miller's Law)</li>
+                        <li><strong>Modern view:</strong> 4±1 chunks (Cowan)</li>
+                        <li><strong>Design implication:</strong> Limit menu items, form fields, choices</li>
+                    </ul>
+                    
+                    <p><strong>3. Long-Term Memory:</strong></p>
+                    <ul>
+                        <li><strong>Duration:</strong> Potentially unlimited</li>
+                        <li><strong>Capacity:</strong> Essentially unlimited</li>
+                        <li><strong>Types:</strong> Declarative (facts) and Procedural (skills)</li>
+                        <li><strong>Design implication:</strong> Leverage existing mental models</li>
+                    </ul>
+                </div>
+                
+                <h3>Miller's Law (7±2)</h3>
+                
+                <div class="concept-box">
+                    <p><strong>George Miller (1956):</strong> "The Magical Number Seven, Plus or Minus Two"</p>
+                    <p>Humans can hold approximately 7 (±2) items in working memory.</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Chunking Strategy:</h4>
+                    <p>Breaking information into meaningful groups increases retention.</p>
+                    
+                    <p><strong>Phone Number Example:</strong></p>
+                    <ul>
+                        <li>Bad: 1 2 3 4 5 6 7 8 9 0 (10 separate items - overload!)</li>
+                        <li>Good: 123-456-7890 (3 chunks - manageable)</li>
+                    </ul>
+                    
+                    <p><strong>Navigation Menu Example:</strong></p>
+                    <ul>
+                        <li>Bad: 15 top-level items (cognitive overload)</li>
+                        <li>Good: 5-7 categories with sub-items (chunked hierarchy)</li>
+                    </ul>
+                </div>
+                
+                <h3>Cognitive Load Theory</h3>
+                
+                <div class="concept-box">
+                    <h4>Three Types of Cognitive Load:</h4>
+                    
+                    <p><strong>1. Intrinsic Load:</strong></p>
+                    <ul>
+                        <li>Inherent difficulty of the task</li>
+                        <li>Cannot be reduced (task complexity)</li>
+                        <li>Example: Learning calculus is inherently complex</li>
+                    </ul>
+                    
+                    <p><strong>2. Extraneous Load:</strong></p>
+                    <ul>
+                        <li>Load imposed by poor design</li>
+                        <li>CAN and SHOULD be reduced</li>
+                        <li>Example: Confusing navigation, cluttered interface</li>
+                    </ul>
+                    
+                    <p><strong>3. Germane Load:</strong></p>
+                    <ul>
+                        <li>Processing that contributes to learning</li>
+                        <li>Should be maximized</li>
+                        <li>Example: Practice exercises, examples</li>
+                    </ul>
+                </div>
+                
+                <div class="important-box">
+                    <h4>Reducing Extraneous Cognitive Load:</h4>
+                    <ul>
+                        <li><strong>Chunking:</strong> Group related information</li>
+                        <li><strong>Progressive disclosure:</strong> Show only necessary info</li>
+                        <li><strong>Visual hierarchy:</strong> Clear organization</li>
+                        <li><strong>Consistency:</strong> Reduce learning curve</li>
+                        <li><strong>Eliminate redundancy:</strong> Don't repeat unnecessarily</li>
+                        <li><strong>Use familiar patterns:</strong> Leverage existing knowledge</li>
+                    </ul>
+                </div>
+                
+                <h3>Mental Models</h3>
+                
+                <div class="concept-box">
+                    <p><strong>Mental Model:</strong> User's understanding of how a system works.</p>
+                    
+                    <h4>Three Models (Norman):</h4>
+                    <ol>
+                        <li><strong>Design Model:</strong> Designer's conceptualization</li>
+                        <li><strong>System Image:</strong> What the system communicates</li>
+                        <li><strong>User's Model:</strong> User's understanding</li>
+                    </ol>
+                    
+                    <p><strong>Goal:</strong> Make system image clear so user's model matches design model.</p>
+                </div>
+                
+                <div class="example-box">
+                    <h4>Common Mental Model Mismatches:</h4>
+                    
+                    <p><strong>Desktop Metaphor:</strong></p>
+                    <ul>
+                        <li>Design model: Hierarchical file system</li>
+                        <li>User model: Physical desktop with documents</li>
+                        <li>Problem: Users expect to "stack" files like papers</li>
+                    </ul>
+                    
+                    <p><strong>Shopping Cart:</strong></p>
+                    <ul>
+                        <li>Real cart: Visible items, immediate possession</li>
+                        <li>Digital cart: Items disappear after timeout</li>
+                        <li>Solution: Show cart, don't auto-clear</li>
+                    </ul>
+                </div>
+                
+                <h3>GOMS Model</h3>
+                
+                <div class="concept-box">
+                    <p><strong>GOMS:</strong> Goals, Operators, Methods, Selection rules</p>
+                    <p>A cognitive modeling technique for predicting expert user performance.</p>
+                    
+                    <h4>Components:</h4>
+                    <ul>
+                        <li><strong>Goals:</strong> What user wants to accomplish</li>
+                        <li><strong>Operators:</strong> Basic actions (keypress, mouse click)</li>
+                        <li><strong>Methods:</strong> Procedures to accomplish goals</li>
+                        <li><strong>Selection Rules:</strong> When multiple methods exist, which to choose</li>
+                    </ul>
+                </div>
+                
+                <div class="example-box">
+                    <h4>GOMS Analysis Example: Delete Email</h4>
+                    
+                    <p><strong>Goal:</strong> Delete an email</p>
+                    
+                    <p><strong>Method 1 (Mouse):</strong></p>
+                    <ul>
+                        <li>Move mouse to email</li>
+                        <li>Click to select</li>
+                        <li>Move to delete button</li>
+                        <li>Click delete</li>
+                    </ul>
+                    
+                    <p><strong>Method 2 (Keyboard):</strong></p>
+                    <ul>
+                        <li>Arrow key to email</li>
+                        <li>Press Delete key</li>
+                    </ul>
+                    
+                    <p><strong>Selection Rule:</strong> If hands on keyboard → Method 2, else → Method 1</p>
+                </div>
+                
+                <h3>Attention and Perception</h3>
+                
+                <div class="concept-box">
+                    <h4>Properties of Attention:</h4>
+                    
+                    <p><strong>1. Selective Attention:</strong></p>
+                    <ul>
+                        <li>Focus on one thing, filter out others</li>
+                        <li>Cocktail party effect</li>
+                        <li>Design: Make important elements stand out</li>
+                    </ul>
+                    
+                    <p><strong>2. Divided Attention:</strong></p>
+                    <ul>
+                        <li>Limited ability to multitask</li>
+                        <li>Similar tasks interfere more</li>
+                        <li>Design: Avoid splitting attention between multiple screens</li>
+                    </ul>
+                    
+                    <p><strong>3. Sustained Attention (Vigilance):</strong></p>
+                    <ul>
+                        <li>Maintaining focus over time</li>
+                        <li>Declines after ~30 minutes</li>
+                        <li>Design: Break long tasks into segments</li>
+                    </ul>
+                </div>
+                
+                <h3>Learning and Skill Acquisition</h3>
+                
+                <div class="concept-box">
+                    <h4>Stages of Skill Development:</h4>
+                    
+                    <p><strong>1. Cognitive Stage:</strong></p>
+                    <ul>
+                        <li>Conscious effort, step-by-step</li>
+                        <li>Many errors</li>
+                        <li>Design need: Clear instructions, feedback</li>
+                    </ul>
+                    
+                    <p><strong>2. Associative Stage:</strong></p>
+                    <ul>
+                        <li>Errors decrease</li>
+                        <li>Faster performance</li>
+                        <li>Design need: Consistency, shortcuts</li>
+                    </ul>
+                    
+                    <p><strong>3. Autonomous Stage:</strong></p>
+                    <ul>
+                        <li>Automatic, unconscious</li>
+                        <li>Expert performance</li>
+                        <li>Design need: Efficiency tools, customization</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- PRACTICE PROBLEMS -->
+            <div id="practice" class="tab-content">
+                <h2>📝 Practice Problems</h2>
+                
+                <div class="practice-problem">
+                    <h4>Problem 1: SUS Score Calculation</h4>
+                    <p>A user tested a new mobile app and provided these ratings (1-5 scale):</p>
+                    <table style="width: auto;">
+                        <tr><td>Q1 (Odd)</td><td>3</td></tr>
+                        <tr><td>Q2 (Even)</td><td>3</td></tr>
+                        <tr><td>Q3 (Odd)</td><td>4</td></tr>
+                        <tr><td>Q4 (Even)</td><td>2</td></tr>
+                        <tr><td>Q5 (Odd)</td><td>3</td></tr>
+                        <tr><td>Q6 (Even)</td><td>3</td></tr>
+                        <tr><td>Q7 (Odd)</td><td>4</td></tr>
+                        <tr><td>Q8 (Even)</td><td>2</td></tr>
+                        <tr><td>Q9 (Odd)</td><td>3</td></tr>
+                        <tr><td>Q10 (Even)</td><td>3</td></tr>
+                    </table>
+                    <p>Calculate the SUS score and interpret the result.</p>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            Odd questions (subtract 1):<br>
+                            Q1: 3-1 = 2<br>
+                            Q3: 4-1 = 3<br>
+                            Q5: 3-1 = 2<br>
+                            Q7: 4-1 = 3<br>
+                            Q9: 3-1 = 2<br>
+                            Sum = 12<br><br>
+                            
+                            Even questions (5 minus response):<br>
+                            Q2: 5-3 = 2<br>
+                            Q4: 5-2 = 3<br>
+                            Q6: 5-3 = 2<br>
+                            Q8: 5-2 = 3<br>
+                            Q10: 5-3 = 2<br>
+                            Sum = 12<br><br>
+                            
+                            Total = 12 + 12 = 24<br>
+                            SUS Score = 24 × 2.5 = <strong>60</strong><br><br>
+                            
+                            <strong>Interpretation:</strong> Score of 60 is below average (68 is average).<br>
+                            Grade: D (Poor) - needs significant improvement.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 2: Hick's Law Comparison</h4>
+                    <p>Compare the choice reaction time for:</p>
+                    <ul>
+                        <li>Menu A: 3 options</li>
+                        <li>Menu B: 12 options</li>
+                    </ul>
+                    <p>Use a = 100ms, b = 150ms</p>
+                    <p>Which menu is faster and by how much?</p>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            Menu A (3 options):<br>
+                            RT = 100 + 150 × log₂(3+1)<br>
+                            RT = 100 + 150 × log₂(4)<br>
+                            RT = 100 + 150 × 2<br>
+                            RT = 100 + 300 = <strong>400ms</strong><br><br>
+                            
+                            Menu B (12 options):<br>
+                            RT = 100 + 150 × log₂(12+1)<br>
+                            RT = 100 + 150 × log₂(13)<br>
+                            RT = 100 + 150 × 3.7<br>
+                            RT = 100 + 555 = <strong>655ms</strong><br><br>
+                            
+                            Difference = 655 - 400 = <strong>255ms</strong><br>
+                            Menu A is 255ms faster (39% faster)<br><br>
+                            
+                            <strong>Conclusion:</strong> Despite 4× more options, Menu B is only ~64% slower due to logarithmic relationship.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 3: KLM Analysis</h4>
+                    <p>Calculate time to copy text using Ctrl+C:</p>
+                    <ol>
+                        <li>Think about copying</li>
+                        <li>Move mouse to start of text</li>
+                        <li>Click and drag to select (assume 3 clicks equivalent)</li>
+                        <li>Press Ctrl+C (2 keys simultaneously)</li>
+                    </ol>
+                    <p>Use standard KLM times.</p>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            M - Mental prep: 1.35 sec<br>
+                            P - Point to text start: 1.10 sec<br>
+                            B - Click: 0.10 sec<br>
+                            P - Drag (point): 1.10 sec<br>
+                            B - Release: 0.10 sec<br>
+                            K - Press Ctrl: 0.20 sec<br>
+                            K - Press C: 0.20 sec<br><br>
+                            
+                            Total = 1.35 + 1.10 + 0.10 + 1.10 + 0.10 + 0.20 + 0.20<br>
+                            Total = <strong>4.15 seconds</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 4: Efficiency Calculation</h4>
+                    <p>Usability test results for a search feature:</p>
+                    <ul>
+                        <li>15 participants</li>
+                        <li>12 completed successfully</li>
+                        <li>Average completion time: 35 seconds</li>
+                        <li>Failed users averaged 90 seconds before giving up</li>
+                    </ul>
+                    <p>Calculate:</p>
+                    <ol>
+                        <li>Success rate</li>
+                        <li>Efficiency (successful tasks per minute)</li>
+                        <li>Overall average time including failures</li>
+                    </ol>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            1. Success Rate:<br>
+                            Success Rate = (12/15) × 100% = <strong>80%</strong><br><br>
+                            
+                            2. Efficiency (successful users only):<br>
+                            Efficiency = (80 / 35) × 100 = <strong>228.6%</strong><br>
+                            Or: 60/35 = <strong>1.71 tasks per minute</strong><br><br>
+                            
+                            3. Overall Average Time:<br>
+                            Total time = (12 × 35) + (3 × 90)<br>
+                            Total time = 420 + 270 = 690 seconds<br>
+                            Average = 690 / 15 = <strong>46 seconds</strong><br><br>
+                            
+                            <strong>Interpretation:</strong> 80% success rate is acceptable but has room for improvement. Failed attempts significantly increase average time.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 5: Error Rate Analysis</h4>
+                    <p>Registration form study:</p>
+                    <ul>
+                        <li>25 users filled out 8-field form</li>
+                        <li>Errors by field:
+                            <ul>
+                                <li>Email: 5 errors</li>
+                                <li>Password: 12 errors</li>
+                                <li>Confirm Password: 8 errors</li>
+                                <li>Phone: 7 errors</li>
+                                <li>Other fields: 3 errors total</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p>Calculate:</p>
+                    <ol>
+                        <li>Overall error rate</li>
+                        <li>Which field needs most attention?</li>
+                        <li>Error rate per user</li>
+                    </ol>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            1. Overall Error Rate:<br>
+                            Total errors = 5 + 12 + 8 + 7 + 3 = 35<br>
+                            Total fields = 25 users × 8 fields = 200<br>
+                            Error Rate = (35/200) × 100% = <strong>17.5%</strong><br><br>
+                            
+                            2. Field-specific error rates:<br>
+                            Email: (5/25) × 100% = 20%<br>
+                            Password: (12/25) × 100% = <strong>48%</strong> ← HIGHEST<br>
+                            Confirm Password: (8/25) × 100% = 32%<br>
+                            Phone: (7/25) × 100% = 28%<br>
+                            Others: (3/100) × 100% = 3%<br><br>
+                            
+                            <strong>Priority:</strong> Fix password field first (48% error rate)<br>
+                            Likely issues: Complexity requirements not clear, no strength indicator<br><br>
+                            
+                            3. Errors per User:<br>
+                            35 errors / 25 users = <strong>1.4 errors per user</strong>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 6: Fitts's Law Application</h4>
+                    <p>Design two button layouts for a "Submit" button:</p>
+                    <ul>
+                        <li>Design A: 150px away, 50px wide</li>
+                        <li>Design B: 100px away, 30px wide</li>
+                    </ul>
+                    <p>Use a = 50ms, b = 150ms</p>
+                    <p>Which design is better and why?</p>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            Design A:<br>
+                            ID = log₂(2 × 150 / 50) = log₂(6) = 2.58 bits<br>
+                            MT = 50 + 150 × 2.58 = 50 + 387 = <strong>437ms</strong><br><br>
+                            
+                            Design B:<br>
+                            ID = log₂(2 × 100 / 30) = log₂(6.67) = 2.74 bits<br>
+                            MT = 50 + 150 × 2.74 = 50 + 411 = <strong>461ms</strong><br><br>
+                            
+                            Difference: 461 - 437 = 24ms<br><br>
+                            
+                            <strong>Conclusion:</strong> Design A is better (24ms faster)<br>
+                            Even though Design B is closer, Design A's larger size more than compensates.<br>
+                            Larger targets are generally preferable to closer small targets.
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="practice-problem">
+                    <h4>Problem 7: Usability Gap Analysis</h4>
+                    <p>Mobile app redesign targets vs. current performance:</p>
+                    <table>
+                        <tr><th>Metric</th><th>Current</th><th>Target</th></tr>
+                        <tr><td>Task Success</td><td>72%</td><td>90%</td></tr>
+                        <tr><td>Task Time</td><td>52 sec</td><td>35 sec</td></tr>
+                        <tr><td>Error Rate</td><td>18%</td><td>8%</td></tr>
+                        <tr><td>SUS Score</td><td>65</td><td>78</td></tr>
+                    </table>
+                    <p>Calculate gaps and prioritize improvements.</p>
+                    
+                    <button class="show-solution-btn" onclick="toggleSolution(this)">Show Solution</button>
+                    <div class="solution">
+                        <h4>Solution:</h4>
+                        <div class="calculation">
+                            1. Task Success Gap:<br>
+                            Gap = 90 - 72 = 18 percentage points<br>
+                            Gap % = ((90-72)/90) × 100% = <strong>20% below target</strong><br><br>
+                            
+                            2. Task Time Gap:<br>
+                            Gap = 52 - 35 = 17 seconds<br>
+                            Gap % = ((52-35)/35) × 100% = <strong>48.6% slower</strong><br><br>
+                            
+                            3. Error Rate Gap:<br>
+                            Gap = 18 - 8 = 10 percentage points<br>
+                            Gap % = ((18-8)/8) × 100% = <strong>125% higher</strong><br><br>
+                            
+                            4. SUS Score Gap:<br>
+                            Gap = 78 - 65 = 13 points<br>
+                            Gap % = ((78-65)/78) × 100% = <strong>16.7% below target</strong><br><br>
+                            
+                            <strong>Priority Order (by % gap):</strong><br>
+                            1. Error Rate (125% gap) - CRITICAL<br>
+                            2. Task Time (48.6% gap) - HIGH<br>
+                            3. Task Success (20% gap) - MEDIUM<br>
+                            4. SUS Score (16.7% gap) - MEDIUM<br><br>
+                            
+                            <strong>Recommendation:</strong> Focus on error prevention first, then optimize for speed.
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 style="margin-top: 40px;">Quick Tips for Exam Success</h3>
+                
+                <div class="important-box">
+                    <h4>Exam Strategy:</h4>
+                    <ul>
+                        <li>✅ <strong>Always show your work</strong> in numerical problems</li>
+                        <li>✅ <strong>Write formulas first</strong> before calculating</li>
+                        <li>✅ <strong>Include units</strong> (seconds, percentage, etc.)</li>
+                        <li>✅ <strong>Interpret results</strong> - don't just calculate</li>
+                        <li>✅ <strong>Use examples</strong> in theoretical answers</li>
+                        <li>✅ <strong>Draw diagrams</strong> where applicable</li>
+                        <li>✅ <strong>Know definitions</strong> verbatim for key terms</li>
+                        <li>✅ <strong>Practice time management</strong> - allocate time per question</li>
+                    </ul>
+                </div>
+                
+                <div class="reference-books">
+                    <h4>📚 Reference Books (from your syllabus):</h4>
+                    <ul>
+                        <li><strong>[T1]</strong> Norman, D. (2013). The Design of Everyday Things - Chapters on affordances, signifiers, conceptual models</li>
+                        <li><strong>[T2]</strong> Preece, Sharp, & Rogers (2015). Interaction Design - Comprehensive coverage of all units</li>
+                        <li><strong>[T3]</strong> Van Hemel & Dix (1999). Human-Computer Interaction - Classic reference, ergonomics focus</li>
+                        <li><strong>[R1]</strong> Benyon (2013). Designing Interactive Systems - Excellent for evaluation methods</li>
+                        <li><strong>[R2]</strong> Norman (2004). Emotional Design - Aesthetic and emotional aspects of UX</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active from all buttons
+            const buttons = document.querySelectorAll('.nav-tab');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Activate button
+            event.target.classList.add('active');
+        }
+        
+        function toggleSolution(button) {
+            const solution = button.nextElementSibling;
+            if (solution.style.display === 'block') {
+                solution.style.display = 'none';
+                button.textContent = 'Show Solution';
+            } else {
+                solution.style.display = 'block';
+                button.textContent = 'Hide Solution';
+            }
+        }
+    </script>
+</body>
+</html>
